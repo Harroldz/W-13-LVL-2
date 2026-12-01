@@ -34,7 +34,7 @@ function describeArtist(artist) {
 
  console.log(describeArtist(artists[0]));
 
-
+//this covers M1 so far - still need 3 console logs for describe artists (like students example at bottom) this is for M1 Stage 1 & 2 for stage 3 the details are in M1.md
 
 //example of functional model
 
