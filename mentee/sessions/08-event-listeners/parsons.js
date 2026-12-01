@@ -115,8 +115,8 @@ console.log("parsons.js running");
 
 //   const deleteButton = document.createElement("button");
 //   deleteButton.textContent = "Delete";
-//   deleteButton.addEventListener("____", () => ____(id));
+//   deleteButton.addEventListener("click", () => deleteTask(id));
 
-//   item.____(deleteButton);
+//   item.append(deleteButton);
 //   return item;
 // }

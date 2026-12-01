@@ -26,23 +26,17 @@ function addSong(title, plays) {
     plays,
     isFavourite: false,
   };
-  
-  songs.push(newSong);
-  render ();
-}
 
-// Check Favorite
-function isFavourite({isFavourite}) {
-  return isFavourite;
+  songs.push(newSong);
+  render();
 }
 
 // Toggle Favorite
 function toggleFavourite(id) {
-  songs = songs.map((song) => {
-    if(song.id === id) {
-      song.isFavourite = !song.isFavourite;
-    }
-  });
+  const song = songs.find((song) => song.id === id);
+  if (!song) return;
+
+  song.isFavourite = !song.isFavourite;
 
   render();
 }
@@ -54,11 +48,35 @@ function deleteSong(id) {
 }
 
 // Create Song Element
-function createSongElem() {
-  
+function createSongElem({ id, title, plays, isFavourite }) {
+
+  const songItem = document.createElement("li");
+
+  songItem.textContent = `${title} - ${plays} plays`;
+
+  if (isFavourite) {
+    songItem.classList.add("favourite");
+  }
+
+  const favouriteBtn = document.createElement('button')
+  favouriteBtn.textContent = isFavourite ? "Unfavourite" : "Favourite";
+  favouriteBtn.addEventListener('click', () => toggleFavourite(id));
+
+  const deleteButton = document.createElement("button")
+  deleteButton.textContent = "Del"
+  deleteButton.addEventListener('click', () => deleteSong (id))
 }
 
 // Render
 function render() {
+  // Clear container
+  songList.textContent = "";
+
+  
+
+  // Create and add each song element to the container
+  songs.forEach((song) => {
+    songList.append(createSongElem(song));
+  });
   
 }
