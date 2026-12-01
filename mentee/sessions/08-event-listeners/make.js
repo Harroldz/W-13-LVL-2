@@ -30,3 +30,35 @@ function addSong(title, plays) {
   songs.push(newSong);
   render ();
 }
+
+// Check Favorite
+function isFavourite({isFavourite}) {
+  return isFavourite;
+}
+
+// Toggle Favorite
+function toggleFavourite(id) {
+  songs = songs.map((song) => {
+    if(song.id === id) {
+      song.isFavourite = !song.isFavourite;
+    }
+  });
+
+  render();
+}
+
+// Delete Function
+function deleteSong(id) {
+  songs = songs.filter((song) => song.id !== id);
+  render();
+}
+
+// Create Song Element
+function createSongElem() {
+  
+}
+
+// Render
+function render() {
+  
+}
