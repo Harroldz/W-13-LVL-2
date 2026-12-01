@@ -99,7 +99,10 @@ function render() {
   });
 }
 
-/// function deleteTask
-}
+// function deleteTask
+function deleteTask(id) { //A
+    tasks = tasks.filter((task)) => task.id !==id); // B
+    render(); // C
+} // D
 
 render();
