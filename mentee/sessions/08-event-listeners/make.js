@@ -18,7 +18,6 @@ const playsInput = document.getElementById("song-plays");
 
 const songform = document.getElementById("song-form");
 
-
 function addSong(title, plays) {
   const newSong = {
     id: Date.now(),
@@ -49,7 +48,6 @@ function deleteSong(id) {
 
 // Create Song Element
 function createSongElem({ id, title, plays, isFavourite }) {
-
   const songItem = document.createElement("li");
 
   songItem.textContent = `${title} - ${plays} plays`;
@@ -58,13 +56,17 @@ function createSongElem({ id, title, plays, isFavourite }) {
     songItem.classList.add("favourite");
   }
 
-  const favouriteBtn = document.createElement('button')
+  const favouriteBtn = document.createElement("button");
   favouriteBtn.textContent = isFavourite ? "Unfavourite" : "Favourite";
-  favouriteBtn.addEventListener('click', () => toggleFavourite(id));
+  favouriteBtn.addEventListener("click", () => toggleFavourite(id));
 
-  const deleteButton = document.createElement("button")
-  deleteButton.textContent = "Del"
-  deleteButton.addEventListener('click', () => deleteSong (id))
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Del";
+  deleteButton.addEventListener("click", () => deleteSong(id));
+
+  songItem.append(favouriteBtn, deleteButton);
+
+  return songItem;
 }
 
 // Render
@@ -72,11 +74,35 @@ function render() {
   // Clear container
   songList.textContent = "";
 
-  
+  if (songs.length > 0) {
+    // Create and add each song element to the container
+    songs.forEach((song) => {
+      songList.append(createSongElem(song));
+    });
+  } else {
+    summary.textContent = "No Songs Yet, Add a Song.";
+    return;
+  }
 
-  // Create and add each song element to the container
-  songs.forEach((song) => {
-    songList.append(createSongElem(song));
-  });
-  
+  const fav = songs.filter((song) => song.isFavourite).length;
+
+  summary.textContent = `${fav} favourites of ${songs.length}`;
 }
+
+songform.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const title = songTitle.value.trim();
+  const plays = Number(playsInput.value);
+
+  if (!title || playsInput.value.trim() === "") return;
+
+  if (!Number.isInteger(plays) || plays < 0) return;
+
+  addSong(title, plays);
+
+  songTitle.value = "";
+  playsInput.value = "";
+});
+
+render();
