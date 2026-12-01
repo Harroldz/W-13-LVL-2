@@ -8,4 +8,25 @@ let songs = [
   { id: 3, title: "Home", plays: 3, isFavourite: false },
 ];
 
+const songList = document.getElementById("song-list");
 
+const summary = document.querySelector("#summary");
+
+const songTitle = document.getElementById("song-title");
+
+const playsInput = document.getElementById("song-plays");
+
+const songform = document.getElementById("song-form");
+
+
+function addSong(title, plays) {
+  const newSong = {
+    id: Date.now(),
+    title,
+    plays,
+    isFavourite: false,
+  };
+  
+  songs.push(newSong);
+  render ();
+}
