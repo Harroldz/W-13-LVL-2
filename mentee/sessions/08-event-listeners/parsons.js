@@ -67,42 +67,56 @@ console.log("parsons.js running");
 // X   tasks.filter((task) => task.id !== id);
 // Y   item.remove();
 
-let tasks = [
-  { id: 1, title: "Buy milk", isDone: false },
-  { id: 2, title: "Call bank", isDone: false },
-  { id: 3, title: "Pay rent", isDone: false }
-];
+// let tasks = [
+//   { id: 1, title: "Buy milk", isDone: false },
+//   { id: 2, title: "Call bank", isDone: false },
+//   { id: 3, title: "Pay rent", isDone: false }
+// ];
 
-const list = document.querySelector("#task-list");
+// const list = document.querySelector("#task-list");
 
-function createTaskElement({ id, title }) {
-  const item = document.createElement("li");
-  item.textContent = title;
+// function createTaskElement({ id, title }) {
+//   const item = document.createElement("li");
+//   item.textContent = title;
 
-  const button = document.createElement("button");
-  button.textContent = "Delete";
+//   const button = document.createElement("button");
+//   button.textContent = "Delete";
 
-  button.addEventListener("click", () => {
-    deleteTask(id);
-  });
+//   button.addEventListener("click", () => {
+//     deleteTask(id);
+//   });
 
-  item.append(button);
+//   item.append(button);
 
-  return item;
-}
+//   return item;
+// }
 
-function render() {
-  list.textContent = "";
+// function render() {
+//   list.textContent = "";
 
-  tasks.forEach((task) => {
-    list.append(createTaskElement(task));
-  });
-}
+//   tasks.forEach((task) => {
+//     list.append(createTaskElement(task));
+//   });
+// }
 
 // function deleteTask
-function deleteTask(id) { //A
-    tasks = tasks.filter((task)) => task.id !==id); // B
-    render(); // C
-} // D
+// function deleteTask(id) { //A
+//     tasks = tasks.filter((task)) => task.id !==id); // B
+//     render(); // C
+// } // D
 
-render();
+// render();
+
+// function createTaskElement(task) {
+//   const { id, title } = task;
+
+//   const item = document.createElement("li");
+//   item.textContent = title;
+
+//   const deleteButton = document.createElement("button");
+//   deleteButton.textContent = "Delete";
+//   deleteButton.addEventListener("____", () => ____(id));
+
+//   item.____(deleteButton);
+//   return item;
+// }
