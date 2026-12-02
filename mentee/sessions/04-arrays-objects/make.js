@@ -15,10 +15,12 @@ console.log("make.js running");
 
 // > 5. **A reference test:** make a second variable pointing at one item (`const favourite = songs[0]`), change something through it, then log the original. Explain what happened in a comment
 
+// Stage 1
+
 const artists = [
-    {name: "Loathe", albums: 5, isactive: true},
-    {name: "Tame Impala", albums: 7, isactive: true},
-    {name: "Daft Punk", albums: 10, isactive: false}
+    {name: "Loathe", albums: 5, isActive: true},
+    {name: "Tame Impala", albums: 7, isActive: true},
+    {name: "Daft Punk", albums: 10, isActive: false}
 ];
 
 function getActiveStatus(artist) {
@@ -29,53 +31,77 @@ function getActiveStatus(artist) {
 }
 
 function describeArtist(artist) {
-  return `${artist.name} has ${artist.albums} albums and it is ${artist.isactive} that they are active.`;
+  return `${artist.name} has ${artist.albums} albums.`;
 }
 
- console.log(describeArtist(artists[0]));
+console.log(describeArtist(artists[0]));
+console.log(getActiveStatus(artists[0]));
+console.log(describeArtist(artists[2]));
+console.log(getActiveStatus(artists[2]));
+console.log(getActiveStatus(artists[1]));
 
-//this covers M1 so far - still need 3 console logs for describe artists (like students example at bottom) this is for M1 Stage 1 & 2 for stage 3 the details are in M1.md
+// Stage 2
 
-//example of functional model
+function describeAllArtists(artists) {
+  for (const artist of artists) {
+    console.log(describeArtist(artist));
+  }
+}
 
-// const players = [
-//   {
-//     name: "Francisco Lindor",
-//     homeRuns: 31,
-//     isStarting: true,
-//     positions: ["Shortstop"],
-//   },
-//   {
-//     name: "Juan Soto",
-//     homeRuns: 43,
-//     isStarting: false,
-//     positions: ["Left field", "Right field"],
-//   },
-//   {
-//     name: "Carson Benge",
-//     homeRuns: 21,
-//     isStarting: true,
-//     positions: ["Right field", "Left field", "Center field"],
-//   },
-// ];
+function getTotalAlbums(artists) {
+  let total = 0;
 
-// function getLineupStatus(player) {
-//   if (player.isStarting) {
-//     return "Starting";
-//   }
-//   return "On the bench";
-// }
+  for (const {albums} of artists) {
+    total += albums;
+  }
 
-// function describePlayer(player) {
-//   return `${player.name} plays ${player.positions} and has ${player.homeRuns} home runs.`;
-// }
+  return total;
+}
 
-// console.log(describePlayer(players[0])); // Lindor plays Shortstop and has 31 home runs.
-// console.log(getLineupStatus(players[0])); // Starting
-// console.log(describePlayer(players[2])); // Carson Benge plays RF,LF,CF and has 21 home runs.
-// console.log(getLineupStatus(players[2])); // Starting
-// console.log(getLineupStatus(players[1])); // On the bench
+function getRetiredAlbums(artists) {
+  let total = 0;
 
-// const favPlayer = players[0];
-// favPlayer.homeRuns = favPlayer.homeRuns + 1;
-// console.log(players[0]);
+  for (const artist of artists) {
+    if (!artist.isActive) {
+      total += artist.albums;
+    }
+  }
+
+  return total;
+}
+
+// Stage 3
+
+function getRetiredArtists(artists) {
+  return artists.filter((artist) => !artist.isActive);
+}
+
+function getArtistNames(artists) {
+  return artists.map((artist) => artist.name);
+}
+
+function findArtist(artists, name) {
+  return artists.find((artist) => artist.name === name);
+}
+
+describeAllArtists(artists);
+console.log("Total albums:", getTotalAlbums(artists));
+console.log("Retired albums:", getRetiredAlbums(artists));
+console.log("Retired artists:", getArtistNames(getRetiredArtists(artists)));
+console.log("Artist names:", getArtistNames(artists));
+
+const foundArtist = findArtist(artists, "Loathe");
+
+if (foundArtist) {
+  console.log(describeArtist(foundArtist));
+} else {
+  console.log('No artist called "Loathe"');
+}
+
+const missingArtist = findArtist(artists, "Metallica");
+
+if (missingArtist) {
+  console.log(describeArtist(missingArtist));
+} else {
+  console.log('No artist called "Metallica"');
+}
