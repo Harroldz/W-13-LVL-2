@@ -27,4 +27,3 @@
 // A   const available = products.filter((product) => product.inStock);
 // B   const names = available.map((product) => product.name);
 // C   console.log(names);
-
