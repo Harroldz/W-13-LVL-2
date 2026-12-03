@@ -128,3 +128,4 @@ if (missingArtist) {
 } else {
   console.log('No artist called "Metallica"');
 }
+
