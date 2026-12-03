@@ -59,3 +59,4 @@ console.log(artists[2].isFavourite);
 // • Part 2 (written parts): the prediction before running, and the one sentence on why this works when f(x) in the warm-up didn't change x, are missing.
 
 // Fix those and you're all set!
+
