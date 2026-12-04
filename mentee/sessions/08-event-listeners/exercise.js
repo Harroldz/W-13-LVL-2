@@ -34,3 +34,4 @@ deleteFavouritesBtn.addEventListener("click", () => {
   songs = songs.filter((song) => !song.isFavourite);
   render();
 });
+
