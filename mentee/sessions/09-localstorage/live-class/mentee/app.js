@@ -424,15 +424,24 @@ function updateSkillCount() {
 // Sets the #status-badge text and class based on status value.
 
 function renderStatusBadge(status) {
-const badge = document.getElementById("status-badge")
-badge.classList.remove("active", "away","offline")
-if (status === active)
+  const badge = document.getElementById("status-badge");
+  badge.classList.remove("active", "away", "offline");
+
+  if (status === "active") {
+    badge.textContent = "🟢 Active";
+    badge.className = "active";
+  } else if (status === "away") {
+    badge.textContent = "🟡 Away";
+    badge.className = "away";
+  } else {
+    badge.textContent = "🔴 Offline";
+    badge.className = "Offline";
+  }
 }
 
-
-🟢 Active
-🟡 Away
-🔴 Offline
+// 🟢 Active
+// 🟡 Away
+// 🔴 Offline
 
 // ----------------------------------------------------------
 // PART 7 — EXISTING EVENT LISTENERS
