@@ -403,6 +403,15 @@ function addSkillToPage(skillName) {
   const skillsList = document.getElementById("skills-list");
   const li = document.createElement("li");
   li.textContent = skillName;
+
+  li.addEventListener("click", function () {
+    li.remove();
+    updateSkillCount();
+    saveProfile();
+  });
+
+  skillsList.appendChild(li);
+  updateSkillCount();
 }
 
 // Declare a function called updateSkillCount.
@@ -410,8 +419,8 @@ function addSkillToPage(skillName) {
 
 function updateSkillCount() {
   const skillsList = document.getElementById("skills-list");
-  const updateSkillCount = document.getElementById("skill-count");
-  updateSkillCount.textContent = skillsList.children.length;
+  const skillCount = document.getElementById("skill-count");
+  skillCount.textContent = skillsList.children.length;
 }
 
 // function updateSkillCount(){
