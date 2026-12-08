@@ -468,15 +468,28 @@ function renderStatusBadge(status) {
 //    calls renderStatusBadge.
 
 function handleThemeToggle() {
-  // your code here
+  const isDark = document.body.classList.contains("dark");
+  applyDarkMode(!isDark);
+  saveProfile();
 }
 
 function handleSkillSubmit(event) {
-  // your code here
+  event.preventDefault();
+  const skillInput = document.getElementById("skill-input");
+  const skillName = skillInput.value.trim();
+
+  if (skillName) {
+    addSkillToPage(skillName);
+    saveProfile();
+    skillInput.value = "";
+  } else {
+    alert("Please type a skill thanks.");
+  }
 }
 
 function handleStatusChange(event) {
-  // your code here
+  renderStatusBadge(event.target.value);
+  saveProfile();
 }
 
 document
@@ -511,7 +524,8 @@ document
 document
   .getElementById("bio-input")
   .addEventListener("input", function (event) {
-    // your code here
+    updateCharCount();
+    saveProfile();
   });
 
 // ============================================================
