@@ -429,13 +429,13 @@ function renderStatusBadge(status) {
 
   if (status === "active") {
     badge.textContent = "🟢 Active";
-    badge.className = "active";
+    badge.classList.add("active");
   } else if (status === "away") {
     badge.textContent = "🟡 Away";
-    badge.className = "away";
+    badge.classList.add("away");
   } else {
     badge.textContent = "🔴 Offline";
-    badge.className = "Offline";
+    badge.classList.add("offline");
   }
 }
 
