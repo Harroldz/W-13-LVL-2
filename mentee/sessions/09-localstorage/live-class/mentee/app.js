@@ -544,3 +544,4 @@ document
 // Either path ends with updateCharCount() — the count is correct
 // from the very first paint.
 loadProfile();
+
