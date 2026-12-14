@@ -243,6 +243,8 @@ console.log(apiData.data.user.tags[0]);
 // e) Log the title of the second post
 // console.log(apiData...);
 
+console.log(apiData.data.posts[1].title);
+
 // f) Log the total number of posts
 // console.log(apiData...);
 
