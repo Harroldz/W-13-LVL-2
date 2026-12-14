@@ -248,6 +248,8 @@ console.log(apiData.data.posts[1].title);
 // f) Log the total number of posts
 // console.log(apiData...);
 
+console.log(apiData.posts.length);
+
 // TASK 4 — Loop through an API results array
 // Using apiData from Task 3:
 //
