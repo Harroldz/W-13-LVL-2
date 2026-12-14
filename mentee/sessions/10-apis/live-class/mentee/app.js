@@ -286,19 +286,19 @@ console.log(apiData.data.posts.map((post) => post.title));
 // Write your answers as comments.
 
 // Scenario A: Fetch a list of all products from a store.
-// Method:
+// Method: GET
 
 // Scenario B: Submit a new blog post.
-// Method:
+// Method: POST 
 
 // Scenario C: Change a user's email address.
-// Method:
+// Method: PUT 
 
 // Scenario D: Delete a comment.
-// Method:
+// Method:DELETE
 
 // Scenario E: Search for products with ?q=laptop
-// Method:
+// Method:GET
 
 // TASK 6 — Decode the status code
 // For each status code, write what it means in plain English.
