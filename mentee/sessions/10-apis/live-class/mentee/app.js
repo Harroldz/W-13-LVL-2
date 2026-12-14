@@ -306,23 +306,24 @@ console.log(apiData.data.posts.map((post) => post.title));
 
 // You try to fetch a post that was deleted:
 // Status code: 404
-// Meaning:
+// Meaning: NOT FOUND 
 
 // You try to access your bank account but your session expired:
 // Status code: 401
-// Meaning:
+// Meaning: Signed out - token expired. 
 
 // You successfully created a new user account:
 // Status code: 201
-// Meaning:
+// Meaning: Succesfully created 
 
 // You sent a form with an empty required field:
 // Status code: 400
-// Meaning:
+// Meaning:Bad Request 
 
 // The server crashed because of a bug in their code:
 // Status code: 500
-// Meaning:
+// Meaning: Server expiernced an error /  Internal server error
+
 
 // ============================================================
 // PART 6 — READING API DOCUMENTATION
