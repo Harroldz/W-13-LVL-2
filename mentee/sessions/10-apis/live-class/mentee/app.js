@@ -228,6 +228,8 @@ const mockResponse = JSON.parse(mockResponse);
 // b) Log the user's name
 // console.log(apiData...);
 
+console.log(apiData.data.user.name);
+
 // c) Log whether the user is premium
 // console.log(apiData...);
 
