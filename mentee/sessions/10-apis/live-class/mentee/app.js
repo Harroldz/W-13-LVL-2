@@ -363,8 +363,19 @@ console.log(apiData.data.posts.map((post) => post.title));
 // then .join("&"), then prepend "?".
 
 function buildQueryString(paramsObject) {
-  // your code here
+  const pairs = Object.keys(paramsObject).map(
+    (postId) => `${postId}=${paramsObject[postId]}`,
+  );
+
+  return "?" + pairs.join("&");
 }
+
+["userId, _limit"];
+
+userId = 1;
+_limit = 5;
+
+const object = { userId: 1, _limit: 5 };
 
 // Test it:
 console.log(buildQueryString({ userId: 1, _limit: 5 }));
