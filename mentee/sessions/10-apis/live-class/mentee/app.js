@@ -223,6 +223,8 @@ const mockResponse = `{
 // a) Parse mockResponse into a JavaScript object called apiData
 // const apiData = ...
 
+const mockResponse = JSON.parse(mockResponse);
+
 // b) Log the user's name
 // console.log(apiData...);
 
