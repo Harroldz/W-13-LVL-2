@@ -255,15 +255,27 @@ console.log(apiData.posts.length);
 //
 // a) Use forEach to log each post in this format:
 //    "Post [id]: [title] — [likes] likes"
+
+apiData.data.posts.forEach((post) => {
+  console.log(`Post ${post.id} : ${post.title} - ${post.likes} likes`);
+});
 //
 // b) Use filter to find posts with more than 100 likes.
 //    Log how many there are.
+
+const popularPosts = apiData.data.posts.filter((post) => post.likes > 100);
+console.log(popularPosts.length);
+
 //
 // c) Use find to get the post with id === 2.
 //    Log its title.
 //
+console.log(apiData.data.posts.find(({ id }) => id === 2).title);
+
 // d) Use map to create an array of just the post titles.
 //    Log the titles array.
+
+console.log(apiData.data.posts.map((post) => post.title));
 
 // ============================================================
 // PART 5 — HTTP METHODS AND STATUS CODES
