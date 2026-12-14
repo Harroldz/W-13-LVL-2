@@ -223,7 +223,7 @@ const mockResponse = `{
 // a) Parse mockResponse into a JavaScript object called apiData
 // const apiData = ...
 
-const mockResponse = JSON.parse(mockResponse);
+const apiData = JSON.parse(mockResponse);
 
 // b) Log the user's name
 // console.log(apiData...);
@@ -232,6 +232,8 @@ console.log(apiData.data.user.name);
 
 // c) Log whether the user is premium
 // console.log(apiData...);
+
+console.log(apiData.data.user.isPremium);
 
 // d) Log the first tag in the tags array
 // console.log(apiData...);
