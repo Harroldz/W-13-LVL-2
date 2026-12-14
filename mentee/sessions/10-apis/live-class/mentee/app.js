@@ -336,18 +336,19 @@ console.log(apiData.data.posts.map((post) => post.title));
 //
 // Answer as comments:
 // Q1: What URL would you use to get ALL users?
-// URL:
+// URL:https://jsonplaceholder.typicode.com/users
 
 // Q2: What URL would you use to get user with ID 3?
-// URL:
+// URL:https://jsonplaceholder.typicode.com/users/3
 
 // Q3: What URL would you use to get all posts by user 2?
 //     (Hint: look for query parameter examples on the page)
 // URL:
+//https://jsonplaceholder.typicode.com/posts?userId=2
 
 // Q4: What URL would you use to get the comments on post 5?
 //     (Hint: look for nested resource routes)
-// URL:
+// URL:https://jsonplaceholder.typicode.com/posts/5/comments
 
 // TASK 8 — Build a query string manually
 // Declare a function called buildQueryString.
