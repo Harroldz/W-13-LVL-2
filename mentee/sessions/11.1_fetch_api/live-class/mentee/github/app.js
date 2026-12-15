@@ -231,11 +231,75 @@ function renderReport(repos) {
 // Test: your own username · "torvalds" · "no-such-user-xyz-123"
 
 function fetchRepos(username) {
-  // your code here
+  fetch(
+    `https://api.github.com/users/${username}/repos?sort=updated&per_page=10`,
+  )
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Counldn't load repos");
+      } else {
+        return response.json();
+      }
+    })
+    .then((repos) => {
+      renderReport(repos);
+
+      const repoList = document.getElementById("repo-list");
+      repoList.textContent = "";
+
+      repos.forEach((repo) => {
+        repoList.append(createRepoRow(repo));
+      });
+    })
+    .catch((error) => {
+      const gitHubStatus = document.getElementById("github-status");
+      gitHubStatus.textContent = `❌ ${error.message}`;
+      gitHubStatus.className = "status error";
+    });
 }
 
 function checkProfile() {
-  // your code here
+  const username = document.querySelector("#username-input").value.trim();
+
+  if (!username) {
+    return;
+  }
+
+  const status = document.querySelector("#github-status");
+  status.textContent = "Checking profile";
+  status.className = "status loading";
+
+  document.querySelector("#profile-card").innerHTML = "";
+  document.querySelector("#portfolio-report").innerHTML = "";
+  document.querySelector("#repo-list").innerHTML = "";
+
+  fetch(`https://api.github.com/users/${username}`)
+    .then((response) => {
+      if (response.status === 404) {
+        throw new Error(`No GitHub user called "${username}"`);
+      }
+      if (response.status === 403) {
+        throw new Error("Rate limit hit (60/hour per IP) — wait a bit");
+      }
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((user) => {
+      status.textContent = `✓ Found ${user.login}`;
+      status.className = "status success";
+
+      document
+        .querySelector("#profile-card")
+        .appendChild(createProfileCard(user));
+
+      fetchRepos(username);
+    })
+    .catch((error) => {
+      status.textContent = `❌ ${error.message}`;
+      status.className = "status error";
+    });
 }
 
 // TASK 5 — wire up the form
