@@ -94,18 +94,39 @@ function renderReport(repos) {
 // statements go? Write the answer as a comment.
 
 async function fetchRepos(username) {
-  // your code here
+  try {
+    const response = await axios.get(
+      `https://api.github.com/users/${username}/repos?sort=updated&per_page=10`,
+    );
+
+    renderReport(response.data);
+    const repoList = document.getElementById("repo-list");
+    repoList.textContent = "";
+    response.data.forEach((repo) => repoList.append(createRepoRow(repo)));
+  } catch (error) {
+    const gitHubStatus = document.getElementById("github-status");
+    gitHubStatus.textContent = "❌ Couldn't load repos";
+    gitHubStatus.className = "status error";
+  }
 }
 
 async function checkProfile() {
-  // your code here
+const username = document.querySelector("#username-input").value.trim();
+
+  if (!username) {
+    return;
+  }
+
+  const status = document.querySelector("#github-status");
+  status.textContent = "Checking profile";
+  status.className = "status loading";
+
+  document.querySelector("#profile-card").innerHTML = "";
+  document.querySelector("#portfolio-report").innerHTML = "";
+
+  
 }
 
-// TASK 5 — wire up the form (same as fetch — unchanged)
-
-function handleGithubSubmit(event) {
-  // your code here (same as fetch version)
-}
 
 // wire up the form listener here
 
