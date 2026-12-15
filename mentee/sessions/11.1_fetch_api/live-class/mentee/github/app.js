@@ -125,8 +125,37 @@ function createProfileCard(user) {
 //   7. return the li
 
 function createRepoRow(repo) {
-  // your code here
+  const language = repo.language || "Unknown";
+  const dotColor = LANG_COLORS[language] || "#a3a3a3";
+  const updated = new Date(repo.updated_at).toLocaleDateString();
+  const description = repo.description || "No description";
+
+  let badges = "";
+  if (!repo.description) {
+    badges += `<span class="warn-badge">no description</span>`;
+  }
+  if (!repo.homepage) {
+    badges += `<span class="warn-badge">no live link</span>`;
+  }
+
+  const li = document.createElement("li");
+  li.className = "repo-row";
+  li.innerHTML = `
+    <div class="repo-top">
+      <span class="repo-name">${repo.name}</span>
+      ${badges}
+    </div>
+    <p class="desc">${description}</p>
+    <div class="meta">
+      <span>
+        <span class="lang-dot" style="background:${dotColor}"></span>${language}
+      </span>
+      <span>Updated ${updated}</span>
+    </div>
+  `;
+  return li;
 }
+
 
 // TASK 3 — renderReport (the "checks" box)
 // Declare a function called renderReport.
